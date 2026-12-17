@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام التحصيل والعقود</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="التحصيل">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#5b6770,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#6fb3d3);--pan:light-dark(#e3ecf0,#18262e);--ln:light-dark(#d3dde2,#2a3b45);--ok:light-dark(#1d7a46,#5cc98d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}h2{font-size:24px;margin-bottom:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}.scroll{overflow-x:auto}
+button,input,select,textarea{font:inherit;font-size:16px}
+button,.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:6px}
+button.p,.btn.p{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+button.s,.btn.s{min-height:36px;padding:0 10px;font-size:14px}
+:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--ln);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}.mut{color:var(--mut);font-size:14px}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.t-late{background:var(--red);color:#fff}.t-ok{background:var(--ok);color:#fff}.t-wait{background:var(--pan);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>try{const t=localStorage.getItem('tus-theme');if(t)document.documentElement.dataset.theme=t;const l=localStorage.getItem('tus-lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--ln)}
+header .wrap{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding-block:12px}
+.mark{background:var(--red);color:#fff;font-weight:700;padding:6px 10px;border-radius:4px}
+header h1{font-size:20px;font-weight:600;flex:1}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+nav a b{background:var(--red);color:#fff;border-radius:99px;font-size:12px;padding:0 7px;line-height:20px}
+nav a b:empty{display:none}
+.sw{display:flex;gap:6px}
+#status{padding:10px 0;color:var(--mut);font-size:14px}#status:empty{display:none}
+</style>
+<header><div class="wrap"><span class="mark" data-t="brand">تسلم</span><h1 data-t="app">نظام التحصيل والعقود</h1>
+<div class="sw"><button class="s" id="b-lang" aria-label="Language">English</button><button class="s" id="b-theme" data-t="dark">داكن</button><button class="s" id="b-exp" data-t="exp">تصدير Excel</button><button class="s" id="b-bak" data-t="bak">نسخة احتياطية</button><button class="s" id="b-res" data-t="res">استرجاع</button><input type="file" id="f-res" accept=".json,application/json" hidden></div>
+<nav><a href="#dash" data-t="nDash">لوحة التحكم</a><a href="#mail"><span data-t="nMail">الإيميلات</span><b id="cnt-mail"></b></a><a href="#today"><span data-t="nToday">الاتصالات والإنذارات</span><b id="cnt-today"></b></a><a href="#invoices" data-t="nInv">الفواتير</a><a href="#contracts" data-t="nCon">العقود</a></nav></div></header>
+<div class="wrap"><div id="status"></div><div id="bk" hidden style="margin:10px 0;padding:10px 14px;border-radius:8px;background:var(--pan);display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between"><span id="bk-t"></span><button class="s p" id="bk-go" data-t="bak">نسخة احتياطية</button></div></div>
+
+<style>
+.hero{background:var(--pan);padding:26px 0 30px}
+.hero h2{font-size:clamp(26px,4.4vw,42px);font-weight:700;margin-bottom:6px}
+.hero p{margin:0 0 18px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:var(--ln);border:1px solid var(--ln)}
+.kpi{background:var(--bg);padding:14px 16px}.kpi b{display:block;font-size:clamp(22px,3vw,30px);font-variant-numeric:tabular-nums}.kpi span{font-size:13px;color:var(--mut)}.kpi.r b{color:var(--red)}
+section.b{padding:26px 0;border-bottom:1px solid var(--ln)}
+.bars .row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}
+.track{height:14px;background:var(--pan);border-radius:3px;overflow:hidden;display:flex}.track i{display:block;height:100%}
+.legend{font-size:13px;color:var(--mut);display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;margin-inline-end:5px;border-radius:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px}
+.empty{color:var(--mut);padding:10px 0}tfoot td{font-weight:700;border-top:2px solid var(--ink)}
+</style>
+<main id="v-dash">
+<div class="hero"><div class="wrap"><h2 id="h-title">—</h2><p id="h-sub"> </p><div class="kpis" id="kpis"></div></div></div>
+<div class="wrap">
+<section class="b grid2">
+<div><h2 data-t="lateClients">العملاء المتأخرين</h2><div id="late"></div></div>
+<div><h2 data-t="collByClient">التحصيل لكل عميل</h2><div class="bars" id="coll"></div>
+<div class="legend"><span><i style="background:var(--ok)"></i><span data-t="lgPaid">محصّل</span></span><span><i style="background:var(--sl)"></i><span data-t="lgOpen">مستحق لم يحن موعده</span></span><span><i style="background:var(--red)"></i><span data-t="lgLate">متأخر</span></span></div></div>
+</section>
+<section class="b"><h2 data-t="profit">ربح العقود</h2><div class="scroll"><table id="prof"></table></div><p class="legend" data-t="profNote">الربح المحقق = الربح الشهري × الأشهر المنقضية من بداية العقد. التكلفة تشمل ما أُدخل في العقد فقط.</p></section>
+<section class="b"><h2 data-t="nextDues">الاستحقاقات القادمة (60 يوم)</h2><div id="next"></div></section>
+</div></main>
+
+<style>
+.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;padding:16px;border:1px solid var(--ln);border-inline-start:5px solid var(--sl);border-radius:8px;margin-bottom:12px}
+.task.hot{border-inline-start-color:var(--red)}.task.inv{border-inline-start-color:var(--ok)}
+.task h3{font-size:18px}.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:start}
+.mailbox{grid-column:1/-1;background:var(--pan);padding:12px;border-radius:6px;display:none;font-size:15px}
+.task.open .mailbox{display:block}
+.mailbox pre{white-space:pre-wrap;margin:8px 0 0;font:inherit}
+.mailbox dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0}.mailbox dt{color:var(--mut)}.mailbox dd{margin:0;overflow-wrap:anywhere}
+.pagehead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;padding:26px 0 14px}.pagehead h2{font-size:30px;margin:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+details.set{border:1px solid var(--ln);border-radius:8px;padding:12px 16px;margin:8px 0 20px}details.set summary{cursor:pointer;font-weight:600;min-height:28px}
+</style>
+<main id="v-mail" hidden><div class="wrap">
+<div class="pagehead"><div><h2 data-t="nMail">الإيميلات</h2><div class="mut" data-t="mailSub">إيميلات جاهزة للإرسال اليوم: الفواتير الجديدة والتذكيرات والإنذارات. افتحي الإيميل، أرفقي الملف من دفترة أو الإنذار، وبعد الإرسال اضغطي "تم الإرسال".</div></div></div>
+<details class="set"><summary data-t="mailSet">إعدادات الإيميلات والتوقيع</summary>
+<form id="fs" class="f" style="margin-top:12px">
+<label><span data-t="sCc">نسخة (CC) لكل الإيميلات</span><input id="s-cc" placeholder="a@x.com, b@x.com"></label>
+<label><span data-t="sFin">البريد المالي للشركة</span><input id="s-fin" type="email"></label>
+<label><span data-t="sSigner">اسم الموقّع (عربي)</span><input id="s-signer"></label>
+<label><span data-t="sSignerEn">اسم الموقّع (إنجليزي)</span><input id="s-signerEn"></label>
+<label><span data-t="sPhone">جوال الإدارة المالية</span><input id="s-phone" inputmode="tel"></label>
+<label><span data-t="sGm">اسم المدير العام (عربي)</span><input id="s-gm"></label>
+<label><span data-t="sGmEn">اسم المدير العام (إنجليزي)</span><input id="s-gmEn"></label>
+<label><span data-t="sIban">آيبان الشركة</span><input id="s-iban"></label>
+<label><span data-t="sCr">السجل التجاري للشركة</span><input id="s-cr" inputmode="numeric"></label>
+<div style="grid-column:1/-1"><button class="p" type="submit" data-t="save">حفظ</button></div>
+</form></details>
+<div id="mails"></div>
+<h2 style="margin-top:28px" data-t="sentLog">آخر المرسل</h2><div id="sentlog"></div>
+</div></main>
+
+<main id="v-today" hidden><div class="wrap">
+<div class="pagehead"><div><h2 data-t="nToday">الاتصالات والإنذارات</h2><div class="mut" id="t-date"></div></div></div>
+<div id="tasks"></div>
+<h2 style="margin-top:28px" data-t="plan">جدول المتابعة لكل فاتورة</h2>
+<p class="mut" data-t="planText">عند إصدار الفاتورة: إيميل الفاتورة · قبل الاستحقاق بـ3 أيام: تذكير · يوم الاستحقاق: تذكير · بعده بيوم: إيميل تأخير واتصال · بعده بـ5 أيام: اتصال ثاني · بعده بـ10 أيام: إنذار رسمي حسب العقد.</p>
+<h2 style="margin-top:28px" data-t="noticeLog">سجل الإنذارات</h2><div id="nlog"></div>
+</div></main>
+
+<main id="v-invoices" hidden><div class="wrap">
+<div class="pagehead"><h2 data-t="nInv">الفواتير</h2><div class="tools">
+<select id="f-inv" aria-label="filter"><option value="all" data-t="fAll">كل الفواتير</option><option value="open" data-t="fOpen">غير مسددة</option><option value="late" data-t="fLate">متأخرة</option><option value="paid" data-t="fPaid">مسددة</option></select>
+<button class="p" id="add-inv" data-t="addInv">+ فاتورة</button></div></div>
+<div class="scroll"><table class="stack" id="invt"></table></div>
+</div></main>
+
+<main id="v-contracts" hidden><div class="wrap">
+<div class="pagehead"><h2 data-t="nCon">العقود</h2><button class="p" id="add-con" data-t="addCon">+ عقد جديد</button></div>
+<div class="scroll"><table class="stack" id="cont"></table></div>
+</div></main>
+
+<style>
+dialog{border:0;border-radius:12px;padding:0;width:min(680px,96vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}dialog form{padding:20px}dialog h3{font-size:22px;margin-bottom:14px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.f label{display:grid;gap:4px;font-size:14px;color:var(--mut)}.f label.w{grid-column:1/-1}
+.f input,.f select,.f textarea{min-height:44px;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink)}
+.dact{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}.dact div{display:flex;gap:8px;flex-wrap:wrap}
+.calc{grid-column:1/-1;background:var(--pan);padding:10px 12px;border-radius:8px;font-size:14px}
+.del{color:var(--red);border-color:var(--red)}
+#toast{position:fixed;bottom:18px;inset-inline-start:18px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;display:none;z-index:9}
+#dlg-not{width:min(860px,98vw)}
+.paper{background:#fff;color:#111;padding:28px 30px;border-radius:4px;border:1px solid var(--ln);max-height:60vh;overflow:auto;font-size:14px;line-height:1.7}
+.paper table{border:1px solid #999}.paper td{border:1px solid #999;padding:6px 8px}.paper tr:first-child td{background:#e3ecf0;font-weight:700}
+.paper p{margin:0 0 8px}
+</style>
+<dialog id="dlg-con"><form id="fc">
+<h3 id="fc-t"></h3>
+<div class="f">
+<label class="w"><span data-t="cClient">اسم العميل</span><input id="c-client" required></label>
+<label><span data-t="cSite">الموقع / وصف العقد</span><input id="c-site"></label>
+<label><span data-t="cSerial">رقم العقد</span><input id="c-serial" readonly></label>
+<label><span data-t="cCr">السجل التجاري</span><input id="c-cr" inputmode="numeric"></label>
+<label><span data-t="cVat">الرقم الضريبي</span><input id="c-vat" inputmode="numeric"></label>
+<label><span data-t="cEmail">البريد المالي للعميل</span><input id="c-email" type="email"></label>
+<label><span data-t="cCc">نسخة للعميل (CC)</span><input id="c-cc"></label>
+<label><span data-t="cContact">اسم المسؤول</span><input id="c-contact"></label>
+<label><span data-t="cPhone">جوال المسؤول</span><input id="c-phone" inputmode="tel"></label>
+<label><span data-t="cLang">لغة المراسلات</span><select id="c-lang"><option value="ar">العربية</option><option value="en">English</option></select></label>
+<label><span data-t="cStart">تاريخ البداية</span><input id="c-start" type="date" required></label>
+<label><span data-t="cEnd">تاريخ النهاية</span><input id="c-end" type="date" required></label>
+<label><span data-t="cGuards">عدد الحراس</span><input id="c-guards" type="number" min="0" step="1" required></label>
+<label><span data-t="cPrice">سعر الحارس الشهري (قبل الضريبة)</span><input id="c-price" type="number" min="0" step="0.01" required></label>
+<label><span data-t="cOther">إيرادات أخرى شهرية</span><input id="c-other" type="number" min="0" step="0.01"></label>
+<label><span data-t="cStaff">عدد الموظفين على العقد</span><input id="c-staff" type="number" min="0" step="1"></label>
+<label><span data-t="cSal">رواتب الموظفين الشهرية</span><input id="c-sal" type="number" min="0" step="0.01" required></label>
+<label><span data-t="cExp">مصاريف أخرى شهرية</span><input id="c-exp" type="number" min="0" step="0.01"></label>
+<label><span data-t="cTerms">شروط السداد</span><select id="c-terms"><option value="eom" data-t="tEom">آخر يوم في شهر الإصدار</option><option value="days" data-t="tDays">عدد أيام من الإصدار</option></select></label>
+<label><span data-t="cDays">عدد الأيام</span><input id="c-days" type="number" min="0" step="1"></label>
+<div class="w" style="grid-column:1/-1;font-weight:600;margin-top:6px" data-t="schedT">جدول الفوترة والمتابعة</div>
+<label><span data-t="cIssueDay">يوم إصدار الفاتورة في الشهر (31 = آخر يوم)</span><input id="c-issueDay" type="number" min="1" max="31" step="1"></label>
+<label><span data-t="cRemPre">تذكير قبل الاستحقاق بـ (أيام)</span><input id="c-remPre" type="number" min="0" step="1"></label>
+<label><span data-t="cCall1">أول إيميل تأخير واتصال بعد الاستحقاق بـ (أيام)</span><input id="c-call1" type="number" min="1" step="1"></label>
+<label><span data-t="cCall2">الاتصال الثاني بعد الاستحقاق بـ (أيام)</span><input id="c-call2" type="number" min="1" step="1"></label>
+<label><span data-t="cNAfter">الإنذار الخطي بعد الاستحقاق بـ (أيام)</span><input id="c-nAfter" type="number" min="1" step="1"></label>
+<label class="w"><span data-t="cNotes">ملاحظات</span><textarea id="c-notes" rows="2"></textarea></label>
+<div class="calc" id="c-calc"></div>
+</div>
+<div class="dact"><button type="button" class="del" id="c-del" data-t="delCon">حذف العقد</button><div><button type="button" id="c-cancel" data-t="cancel">إلغاء</button><button class="p" type="submit" data-t="save">حفظ</button></div></div>
+</form></dialog>
+
+<dialog id="dlg-inv"><form id="fi">
+<h3 id="fi-t"></h3>
+<div class="f">
+<div class="calc" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="s" id="i-pdf" data-t="pdfBtn">قراءة من PDF دفترة</button><span id="i-pdfmsg" data-t="pdfHint">ارفعي ملف الفاتورة وتتعبى البيانات تلقائيًا</span><input type="file" id="f-pdf" accept="application/pdf,.pdf" hidden></div>
+<label><span data-t="iNo">رقم الفاتورة (من دفترة)</span><input id="i-no" required></label>
+<label><span data-t="iCon">العقد</span><select id="i-con" required></select></label>
+<label><span data-t="iIssue">تاريخ الإصدار</span><input id="i-issue" type="date" required></label>
+<label><span data-t="iDue">تاريخ الاستحقاق</span><input id="i-due" type="date" required></label>
+<label><span data-t="iPeriod">الفترة</span><input id="i-period"></label>
+<label><span data-t="iAmt">المبلغ شامل الضريبة</span><input id="i-amt" type="number" min="0" step="0.01" required></label>
+<label class="w"><span data-t="cNotes">ملاحظات</span><textarea id="i-notes" rows="2"></textarea></label>
+<div class="calc" id="i-calc"></div>
+</div>
+<div class="dact"><button type="button" class="del" id="i-del" data-t="delInv">حذف الفاتورة</button><div><button type="button" id="i-cancel" data-t="cancel">إلغاء</button><button class="p" type="submit" data-t="save">حفظ</button></div></div>
+</form></dialog>
+
+<dialog id="dlg-pay"><form id="fp">
+<h3 id="fp-t"></h3>
+<div class="f">
+<label><span data-t="pAmt">المبلغ</span><input id="p-amt" type="number" min="0" step="0.01" required></label>
+<label><span data-t="pDate">تاريخ الاستلام</span><input id="p-date" type="date" required></label>
+<label class="w"><span data-t="pRef">رقم المرجع / ملاحظة</span><input id="p-ref"></label>
+<div class="calc" id="p-calc"></div>
+</div>
+<div class="dact"><span></span><div><button type="button" id="p-cancel" data-t="cancel">إلغاء</button><button class="p" type="submit" data-t="savePay">حفظ الدفعة</button></div></div>
+</form></dialog>
+
+<dialog id="dlg-not"><form id="fn">
+<h3 id="fn-t"></h3>
+<div class="f">
+<label><span data-t="nDate">تاريخ الإنذار</span><input id="n-date" type="date" required></label>
+<label><span data-t="nDeadline">آخر موعد للسداد</span><input id="n-deadline" type="date" required></label>
+<label><span data-t="nSusp">تاريخ تعليق الخدمة</span><input id="n-susp" type="date" required></label>
+<label><span data-t="nLang">لغة الإنذار</span><select id="n-lang"><option value="ar">العربية</option><option value="en">English</option></select></label>
+<div class="calc" data-t="nHint">المهلة 5 أيام عمل (بدون جمعة وسبت)، والتعليق في يوم العمل اللي بعدها. تقدرين تعدلين التواريخ.</div>
+</div>
+<div class="paper" id="n-prev" style="margin-top:14px"></div>
+<div class="dact"><button type="button" id="n-copy" data-t="copyText">نسخ النص</button><div><button type="button" id="n-cancel" data-t="cancel">إلغاء</button><button class="p" type="submit" id="n-go" data-t="issueWord">إصدار وتنزيل Word</button></div></div>
+</form></dialog>
+
+<dialog id="dlg-ok"><form id="fo"><h3 id="o-t"></h3><p id="o-m"></p>
+<div class="dact"><span></span><div><button type="button" id="o-no" data-t="back">تراجع</button><button class="p" type="submit" style="background:var(--red);color:#fff" data-t="yesDel">نعم، احذف</button></div></div></form></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+// ---------- tiny .docx builder (stored zip, no library)
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ const u16=v=>[v&255,(v>>8)&255],u32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];
+ for(const[name,str]of files){const nb=enc.encode(name),db=enc.encode(str),crc=CRC(db);
+  const h=[...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)];
+  parts.push(new Uint8Array(h),nb,db);
+  cen.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+  off+=h.length+nb.length+db.length}
+ const cs=cen.reduce((a,b)=>a+b.length,0);
+ const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cs),...u32(off),...u16(0)]);
+ const all=[...parts,...cen,end],out=new Uint8Array(all.reduce((a,b)=>a+b.length,0));let p=0;for(const a of all){out.set(a,p);p+=a.length}return out}
+const xe=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function docx(blocks,rtl){
+ const rp=(o={})=>'<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>'+(o.b?'<w:b/><w:bCs/>':'')+(o.color?'<w:color w:val="'+o.color+'"/>':'')+'<w:sz w:val="'+(o.size||22)+'"/><w:szCs w:val="'+(o.size||22)+'"/>'+(rtl?'<w:rtl/>':'')+'</w:rPr>';
+ const run=(t,o)=>String(t).split('\n').map((l,i)=>(i?'<w:r>'+rp(o)+'<w:br/></w:r>':'')+'<w:r>'+rp(o)+'<w:t xml:space="preserve">'+xe(l)+'</w:t></w:r>').join('');
+ const para=(segs,o={})=>'<w:p><w:pPr>'+(o.border?'<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="'+o.border+'"/></w:pBdr>':'')+(rtl?'<w:bidi/>':'')+'<w:spacing w:after="'+(o.after??120)+'" w:line="300" w:lineRule="auto"/>'+(o.center?'<w:jc w:val="center"/>':'')+'</w:pPr>'+(Array.isArray(segs)?segs:[[segs,o]]).map(([t,x])=>run(t,{...o,...x})).join('')+'</w:p>';
+ const cell=(t,o={},w)=>'<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(o.fill?'<w:shd w:val="clear" w:color="auto" w:fill="'+o.fill+'"/>':'')+'</w:tcPr>'+para(t,{after:0,...o})+'</w:tc>';
+ const table=(rows,widths,head)=>'<w:tbl><w:tblPr>'+(rtl?'<w:bidiVisual/>':'')+'<w:tblW w:w="'+widths.reduce((a,b)=>a+b,0)+'" w:type="dxa"/><w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(s=>'<w:'+s+' w:val="single" w:sz="6" w:color="999999"/>').join('')+'</w:tblBorders><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+widths.map(w=>'<w:gridCol w:w="'+w+'"/>').join('')+'</w:tblGrid>'+rows.map((r,i)=>'<w:tr>'+r.map((c,j)=>cell(c,i===0&&head?{b:1,fill:'E3ECF0'}:{},widths[j])).join('')+'</w:tr>').join('')+'</w:tbl>'+para('',{after:60});
+ const body=blocks.map(b=>b.t==='p'?para(b.segs||b.text,b):b.t==='table'?table(b.rows,b.widths,b.head):'').join('');
+ const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/>'+(rtl?'<w:bidi/>':'')+'</w:sectPr></w:body></w:document>';
+ return zip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+  ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+  ['word/document.xml',doc]])}
+
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fm=n=>(Math.round((+n||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const f0=n=>Math.round(+n||0).toLocaleString('en-US');
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const today=()=>ds(new Date());
+const dd=(a,b)=>Math.round((pd(a)-pd(b))/864e5);
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const isWk=s=>[5,6].includes(pd(s).getDay());
+const addBiz=(s,n)=>{let d=s;while(n>0){d=addD(d,1);if(!isWk(d))n--}return d};
+const eom=s=>{const d=pd(s);return ds(new Date(d.getFullYear(),d.getMonth()+1,0))};
+const fd=s=>{if(!s)return '—';const[a,b,c]=s.split('-');return c+'/'+b+'/'+a};
+let db=null,dl=null,C={},I={},P={},N={},S={},got={c:0,i:0,p:0,n:0,s:0};
+const loaded=()=>got.c&&got.i&&got.p&&got.n;
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2800)};
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+
+// ---------- UI language
+const T={ar:{brand:'تسلم',app:'نظام التحصيل والعقود',dark:'داكن',light:'فاتح',nDash:'لوحة التحكم',nMail:'الإيميلات',nToday:'الاتصالات والإنذارات',nInv:'الفواتير',nCon:'العقود',loading:'جاري تحميل البيانات…',
+lateClients:'العملاء المتأخرين',collByClient:'التحصيل لكل عميل',lgPaid:'محصّل',lgOpen:'مستحق لم يحن موعده',lgLate:'متأخر',profit:'ربح العقود',profNote:'الربح المحقق = الربح الشهري × الأشهر المنقضية من بداية العقد. التكلفة تشمل ما أُدخل في العقد فقط.',nextDues:'الاستحقاقات القادمة (60 يوم)',
+mailSub:'إيميلات جاهزة للإرسال اليوم: الفواتير الجديدة والتذكيرات والإنذارات. افتحي الإيميل، أرفقي الفاتورة من دفترة أو ملف الإنذار، وبعد الإرسال اضغطي "تم الإرسال".',mailSet:'إعدادات الإيميلات والتوقيع',sCc:'نسخة (CC) لكل الإيميلات',sFin:'البريد المالي للشركة',sSigner:'اسم الموقّع (عربي)',sSignerEn:'اسم الموقّع (إنجليزي)',sPhone:'جوال الإدارة المالية',sGm:'اسم المدير العام (عربي)',sGmEn:'اسم المدير العام (إنجليزي)',save:'حفظ',sentLog:'آخر المرسل',
+plan:'جدول المتابعة لكل فاتورة',planText:'المواعيد تنضبط لكل عقد من صفحة العقود (جدول الفوترة والمتابعة). الافتراضي: إصدار الفاتورة يوم 25 (ولو جمعة أو سبت فيوم العمل اللي قبله) · تذكير قبل الاستحقاق بـ3 أيام · تذكير يوم الاستحقاق · بعده بيوم: إيميل تأخير واتصال · بعده بـ5 أيام: اتصال ثاني · بعده بـ10 أيام: إنذار خطي.',noticeLog:'سجل الإنذارات',
+fAll:'كل الفواتير',fOpen:'غير مسددة',fLate:'متأخرة',fPaid:'مسددة',addInv:'+ فاتورة',addCon:'+ عقد جديد',
+cClient:'اسم العميل',cSite:'الموقع / وصف العقد',cSerial:'رقم العقد',cCr:'السجل التجاري',cVat:'الرقم الضريبي',cEmail:'البريد المالي للعميل',cCc:'نسخة للعميل (CC)',cContact:'اسم المسؤول',cPhone:'جوال المسؤول',cLang:'لغة المراسلات',cStart:'تاريخ البداية',cEnd:'تاريخ النهاية',cGuards:'عدد الحراس',cPrice:'سعر الحارس الشهري (قبل الضريبة)',cOther:'إيرادات أخرى شهرية',cStaff:'عدد الموظفين على العقد',cSal:'رواتب الموظفين الشهرية',cExp:'مصاريف أخرى شهرية',cTerms:'شروط السداد',tEom:'آخر يوم في شهر الإصدار',tDays:'عدد أيام من الإصدار',cDays:'عدد الأيام',cNotes:'ملاحظات',delCon:'حذف العقد',cancel:'إلغاء',
+iNo:'رقم الفاتورة (من دفترة)',iCon:'العقد',iIssue:'تاريخ الإصدار',iDue:'تاريخ الاستحقاق',iPeriod:'الفترة',iAmt:'المبلغ شامل الضريبة',delInv:'حذف الفاتورة',pAmt:'المبلغ',pDate:'تاريخ الاستلام',pRef:'رقم المرجع / ملاحظة',savePay:'حفظ الدفعة',
+nDate:'تاريخ الإنذار',nDeadline:'آخر موعد للسداد',nSusp:'تاريخ تعليق الخدمة',nLang:'لغة الإنذار',nHint:'المهلة 5 أيام عمل (بدون جمعة وسبت)، والتعليق في يوم العمل اللي بعدها. تقدرين تعدلين التواريخ.',copyText:'نسخ النص',issueWord:'إصدار وتنزيل Word',back:'تراجع',yesDel:'نعم، احذف',
+newCon:'عقد جديد',editCon:'تعديل العقد ',newInv:'فاتورة جديدة',editInv:'تعديل الفاتورة ',payOn:'دفعة على ',notFor:'إنذار رسمي – ',
+owed:'المستحق لكم ',sar:' ريال',ofLate:' — منها ',lateW:' متأخر',noneLate:' — ولا شيء متأخر',allPaid:'كل الفواتير مسددة',asOf:'بتاريخ ',contractsN:' عقود',invoicesN:' فاتورة',
+kOwed:'إجمالي المستحق (شامل الضريبة)',kLate:'المتأخر',kColl:'محصّل هذا الشهر',kProfit:'الربح الشهري للعقود السارية',
+thClient:'العميل',thInvs:'الفواتير',thAmt:'المبلغ',thOldest:'أقدم تأخير',days:' يوم',noLate:'ما فيه عميل متأخر حاليًا.',noInvYet:'لا توجد فواتير بعد.',left:' باقي',
+thContract:'العقد',thRev:'الإيراد الشهري',thCost:'التكلفة الشهرية',thProfit:'الربح الشهري',thMargin:'الهامش',thMonths:'المدة (شهر)',thTotal:'ربح العقد كامل',thEarned:'المحقق حتى اليوم',thRemain:'المتبقي للنهاية',total:'الإجمالي',noCon:'لا توجد عقود بعد.',
+thDue:'الاستحقاق',thInv:'الفاتورة',thBal:'المتبقي',thLeft:'باقي',todayW:'اليوم',noNext:'ما فيه استحقاقات خلال 60 يوم.',
+thIssue:'الإصدار',thPaid:'المدفوع',thState:'الحالة',stPaid:'مسددة',stLate:'متأخرة ',stToday:'تستحق اليوم',stLeft:'باقي ',pay:'دفعة',edit:'تعديل',notice:'إنذار',noInv:'لا توجد فواتير.',sentW:'أُرسلت ',notSent:'لم تُرسل',
+thSerial:'رقم العقد',thPeriod:'المدة',thGuards:'الحراس',thTerms:'شروط السداد',thContact:'التواصل',live:'ساري',notYet:'لم يبدأ',ended:'منتهي',termsDays:' يوم من الإصدار',termsEom:'آخر الشهر',noEmail:'بدون بريد مالي',noConAdd:'لا توجد عقود. أضيفي أول عقد.',
+mInvoice:'إرسال الفاتورة',mPre:'تذكير قبل الاستحقاق',mDue:'تذكير يوم الاستحقاق',mLate:'إيميل تأخير',mNotice:'إرسال الإنذار الرسمي',
+cCall1:'اتصال: الفاتورة متأخرة',cCall5:'اتصال ثاني',cNotice:'إنذار رسمي حسب العقد',
+showMail:'عرض الإيميل',copyTo:'نسخ المستلم',copySub:'نسخ العنوان',copyBody:'نسخ النص',openMail:'فتح في البريد',markSent:'تم الإرسال',markDone:'تم',makeNotice:'إصدار الإنذار',
+to:'إلى',cc:'نسخة',subj:'العنوان',attach:'المرفق',attInv:'فاتورة {no} PDF من دفترة',attNot:'ملف الإنذار {no} موقّع ومختوم',
+noMails:'ما فيه إيميلات للإرسال اليوم.',noTasks:'ما فيه اتصالات أو إنذارات اليوم.',noSent:'لا يوجد إرسال مسجّل بعد.',noNotices:'لا توجد إنذارات بعد.',
+invW:'فاتورة ',balW:'المتبقي ',dueW:'الاستحقاق ',lateD:'متأخرة {d} يوم',noMail:'لا يوجد بريد مالي للعميل — أضيفيه من العقود',phoneW:'جوال ',
+calcCon:'الإيراد الشهري {r} · الربح الشهري {p} · المدة {m} شهر · ربح العقد كامل {t}',calcNeed:'عبّي التواريخ والأسعار عشان يطلع الحساب.',dueAuto:'الاستحقاق حسب العقد = {d}',dueHint:'الاستحقاق يُحسب تلقائيًا من شروط العقد، وتقدرين تعدلينه.',balBefore:'المتبقي قبل الدفعة: {b}',
+tSaved:'تم الحفظ',tAddedCon:'تمت إضافة العقد ',tNoDb:'البيانات غير متصلة',tErr:'ما انحفظ: ',tEndBefore:'تاريخ النهاية قبل البداية',tDup:'رقم الفاتورة موجود من قبل',tAddConFirst:'أضيفي عقد أول',tPaySaved:'تم تسجيل الدفعة',tDel:'تم الحذف',tCopied:'تم النسخ',tCopyFail:'النسخ ما اشتغل، انسخيه من النص',tDone:'تم التسجيل',tNotice:'تم إصدار الإنذار ',tNoDl:'التنزيل غير متاح هنا، انسخي النص بدلًا منه',tDlDeclined:'ما تم التنزيل',
+delConQ:'حذف العقد {s}؟',delConM:'الفواتير المربوطة فيه تبقى، بس بتظهر بدون عقد.',delInvQ:'حذف الفاتورة {s}؟',delInvM:'بتنحذف الفاتورة ودفعاتها.',noDb:'البيانات غير متاحة في هذا العرض. افتحي الصفحة من رابطها وأنتِ مسجلة دخول.',dbSlow:'ما قدرت أوصل للبيانات. تأكدي إنك مسجلة دخول، وافتحي الصفحة من جديد.',dbErr:'خطأ في تحميل البيانات: ',deleted:'عقد محذوف',pick:'اختاري العقد',thNo:'رقم الإنذار',thDate:'التاريخ',thDeadline:'المهلة',noDays:' يوم من الإصدار',sIban:'آيبان الشركة',sCr:'السجل التجاري للشركة',bak:'نسخة احتياطية',res:'استرجاع',tBak:'تم تنزيل النسخة الاحتياطية، احفظيها في الملفات',resQ:'استرجاع نسخة احتياطية؟',resM:'البيانات الحالية في هذا الجهاز بتنستبدل بالكامل ببيانات الملف ({f}، محفوظ {d}).',yesRes:'نعم، استرجع',tRes:'تم الاسترجاع',resBad:'الملف هذا مو نسخة احتياطية من النظام',bkNever:'ما سويتي نسخة احتياطية للحين. بياناتك محفوظة في هذا الجهاز بس، سوي نسخة واحفظيها في الملفات أو OneDrive.',bkOld:'آخر نسخة احتياطية قبل {d} يوم. سوي نسخة جديدة.',pdfBtn:'قراءة من PDF دفترة',pdfHint:'ارفعي ملف الفاتورة وتتعبى البيانات تلقائيًا',pdfRead:'جاري قراءة الملف…',pdfOk:'تعبّت البيانات من الملف، راجعيها قبل الحفظ.',pdfNoAmt:' المبلغ ما لقيته، اكتبيه.',pdfNoCon:' العقد ما تعرفت عليه، اختاريه.',pdfMulti:' فيه أكثر من عقد لنفس العميل، تأكدي من العقد.',pdfFail:'ما قدرت أقرأ الملف',stFull:'ما قدرت أحفظ في الجهاز: ',firstRun:'أهلًا! هذا النظام يحفظ البيانات في هذا الجهاز بس. لو عندك نسخة احتياطية اضغطي استرجاع، أو ابدي بإضافة عقد.',schedT:'جدول الفوترة والمتابعة',cIssueDay:'يوم إصدار الفاتورة في الشهر (31 = آخر يوم)',cRemPre:'تذكير قبل الاستحقاق بـ (أيام)',cCall1:'أول إيميل تأخير واتصال بعد الاستحقاق بـ (أيام)',cCall2:'الاتصال الثاني بعد الاستحقاق بـ (أيام)',cNAfter:'الإنذار الخطي بعد الاستحقاق بـ (أيام)',issueTask:'وقت إصدار فاتورة الشهر',issueOn:'موعد الإصدار ',expAmt:'المبلغ المتوقع شامل الضريبة ',addThisInv:'+ إضافة الفاتورة',schedShort:'إصدار يوم {i} · إنذار بعد {n} يوم',scheduleErr:'ترتيب الأيام لازم يكون: الاتصال الأول < الثاني < الإنذار',exp:'تصدير Excel',tExp:'تم تنزيل النسخة الاحتياطية',tLib:'ما قدرت أحمّل أداة Excel، جربي مرة ثانية',tPerm:'ما عندك صلاحية تعديل',xC:'العقود',xI:'الفواتير',xP:'الدفعات',xN:'الإنذارات',st_paid:'مسددة',st_late:'متأخرة',st_open:'لم يحن موعدها'},
+en:{brand:'Teslm',app:'Collections & Contracts',dark:'Dark',light:'Light',nDash:'Dashboard',nMail:'Emails',nToday:'Calls & notices',nInv:'Invoices',nCon:'Contracts',loading:'Loading data…',
+lateClients:'Overdue clients',collByClient:'Collections by client',lgPaid:'Collected',lgOpen:'Not yet due',lgLate:'Overdue',profit:'Contract profit',profNote:'Earned to date = monthly profit × months elapsed since the contract started. Costs include only what is entered on the contract.',nextDues:'Upcoming due dates (60 days)',
+mailSub:'Emails ready to send today: new invoices, reminders and notices. Open the email, attach the invoice from Daftra or the notice file, then tap “Sent”.',mailSet:'Email and signature settings',sCc:'CC on every email',sFin:'Company finance email',sSigner:'Signer name (Arabic)',sSignerEn:'Signer name (English)',sPhone:'Finance phone',sGm:'General manager (Arabic)',sGmEn:'General manager (English)',save:'Save',sentLog:'Recently sent',
+plan:'Follow-up plan for each invoice',planText:'Timing is set per contract on the Contracts page (billing and follow-up schedule). Default: invoice on the 25th (or the business day before if it falls on a Friday or Saturday) · reminder 3 days before due · reminder on the due date · 1 day overdue: overdue email and call · 5 days overdue: second call · 10 days overdue: written notice.',noticeLog:'Notice log',
+fAll:'All invoices',fOpen:'Unpaid',fLate:'Overdue',fPaid:'Paid',addInv:'+ Invoice',addCon:'+ New contract',
+cClient:'Client name',cSite:'Site / description',cSerial:'Contract no.',cCr:'Commercial registration',cVat:'VAT number',cEmail:'Client finance email',cCc:'Client CC',cContact:'Contact person',cPhone:'Contact mobile',cLang:'Correspondence language',cStart:'Start date',cEnd:'End date',cGuards:'Guards',cPrice:'Monthly price per guard (excl. VAT)',cOther:'Other monthly revenue',cStaff:'Staff on contract',cSal:'Monthly salaries',cExp:'Other monthly costs',cTerms:'Payment terms',tEom:'Last day of the issue month',tDays:'Days after issue',cDays:'Days',cNotes:'Notes',delCon:'Delete contract',cancel:'Cancel',
+iNo:'Invoice no. (from Daftra)',iCon:'Contract',iIssue:'Issue date',iDue:'Due date',iPeriod:'Period',iAmt:'Amount incl. VAT',delInv:'Delete invoice',pAmt:'Amount',pDate:'Date received',pRef:'Reference / note',savePay:'Save payment',
+nDate:'Notice date',nDeadline:'Payment deadline',nSusp:'Service suspension date',nLang:'Notice language',nHint:'The deadline is 5 business days (Friday and Saturday excluded); suspension is the next business day. You can change the dates.',copyText:'Copy text',issueWord:'Issue and download Word',back:'Back',yesDel:'Yes, delete',
+newCon:'New contract',editCon:'Edit contract ',newInv:'New invoice',editInv:'Edit invoice ',payOn:'Payment on ',notFor:'Formal notice – ',
+owed:'Owed to you: SAR ',sar:'',ofLate:' — SAR ',lateW:' overdue',noneLate:' — nothing overdue',allPaid:'All invoices are paid',asOf:'As of ',contractsN:' contracts',invoicesN:' invoices',
+kOwed:'Total outstanding (incl. VAT)',kLate:'Overdue',kColl:'Collected this month',kProfit:'Monthly profit, active contracts',
+thClient:'Client',thInvs:'Invoices',thAmt:'Amount',thOldest:'Oldest overdue',days:' days',noLate:'No overdue clients right now.',noInvYet:'No invoices yet.',left:' left',
+thContract:'Contract',thRev:'Monthly revenue',thCost:'Monthly cost',thProfit:'Monthly profit',thMargin:'Margin',thMonths:'Term (months)',thTotal:'Full-term profit',thEarned:'Earned to date',thRemain:'Remaining',total:'Total',noCon:'No contracts yet.',
+thDue:'Due',thInv:'Invoice',thBal:'Balance',thLeft:'In',todayW:'Today',noNext:'Nothing due in the next 60 days.',
+thIssue:'Issued',thPaid:'Paid',thState:'Status',stPaid:'Paid',stLate:'Overdue ',stToday:'Due today',stLeft:'Due in ',pay:'Payment',edit:'Edit',notice:'Notice',noInv:'No invoices.',sentW:'Sent ',notSent:'Not sent',
+thSerial:'Contract no.',thPeriod:'Term',thGuards:'Guards',thTerms:'Payment terms',thContact:'Contact',live:'Active',notYet:'Not started',ended:'Ended',termsDays:' days after issue',termsEom:'End of month',noEmail:'No finance email',noConAdd:'No contracts yet. Add the first one.',
+mInvoice:'Send invoice',mPre:'Reminder before due date',mDue:'Due-date reminder',mLate:'Overdue email',mNotice:'Send formal notice',
+cCall1:'Call: invoice overdue',cCall5:'Second call',cNotice:'Formal notice under the contract',
+showMail:'Show email',copyTo:'Copy recipient',copySub:'Copy subject',copyBody:'Copy body',openMail:'Open in mail',markSent:'Sent',markDone:'Done',makeNotice:'Issue notice',
+to:'To',cc:'CC',subj:'Subject',attach:'Attach',attInv:'Invoice {no} PDF from Daftra',attNot:'Notice {no}, signed and stamped',
+noMails:'No emails to send today.',noTasks:'No calls or notices today.',noSent:'Nothing sent yet.',noNotices:'No notices yet.',
+invW:'Invoice ',balW:'Balance ',dueW:'Due ',lateD:'{d} days overdue',noMail:'No client finance email — add it under Contracts',phoneW:'Mobile ',
+calcCon:'Monthly revenue {r} · monthly profit {p} · term {m} months · full-term profit {t}',calcNeed:'Fill in dates and prices to see the figures.',dueAuto:'Due date under the contract = {d}',dueHint:'The due date is set from the contract terms; you can change it.',balBefore:'Balance before this payment: {b}',
+tSaved:'Saved',tAddedCon:'Contract added ',tNoDb:'Data not connected',tErr:'Not saved: ',tEndBefore:'End date is before start date',tDup:'This invoice number already exists',tAddConFirst:'Add a contract first',tPaySaved:'Payment saved',tDel:'Deleted',tCopied:'Copied',tCopyFail:'Copy did not work; copy it from the text',tDone:'Recorded',tNotice:'Notice issued ',tNoDl:'Download is not available here; copy the text instead',tDlDeclined:'Not downloaded',
+delConQ:'Delete contract {s}?',delConM:'Its invoices stay, but will show without a contract.',delInvQ:'Delete invoice {s}?',delInvM:'The invoice and its payments will be deleted.',noDb:'Data is not available in this view. Open the page from its link while signed in.',dbSlow:'Could not reach the data. Check you are signed in and reopen the page.',dbErr:'Error loading data: ',deleted:'Deleted contract',pick:'Choose a contract',thNo:'Notice no.',thDate:'Date',thDeadline:'Deadline',noDays:' days after issue',sIban:'Company IBAN',sCr:'Company CR',bak:'Backup',res:'Restore',tBak:'Backup downloaded — save it in Files',resQ:'Restore a backup?',resM:'All data on this device will be replaced with the data in the file ({f}, saved {d}).',yesRes:'Yes, restore',tRes:'Restored',resBad:'This file is not a backup from this system',bkNever:'No backup yet. Your data lives only on this device — make a backup and save it in Files or OneDrive.',bkOld:'Last backup was {d} days ago. Make a new one.',pdfBtn:'Read Daftra PDF',pdfHint:'Upload the invoice file and the details fill in',pdfRead:'Reading the file…',pdfOk:'Filled in from the file — check before saving.',pdfNoAmt:' Amount not found — type it in.',pdfNoCon:' Contract not recognised — choose it.',pdfMulti:' Several contracts for this client — check the contract.',pdfFail:'Could not read the file',stFull:'Could not save on this device: ',firstRun:'Welcome! This system keeps its data on this device only. If you have a backup tap Restore, or start by adding a contract.',schedT:'Billing and follow-up schedule',cIssueDay:'Invoice day of the month (31 = last day)',cRemPre:'Reminder before due date (days)',cCall1:'First overdue email and call after due date (days)',cCall2:'Second call after due date (days)',cNAfter:'Written notice after due date (days)',issueTask:'Time to issue this month’s invoice',issueOn:'Issue date ',expAmt:'Expected amount incl. VAT ',addThisInv:'+ Add the invoice',schedShort:'Issued on day {i} · notice after {n} days',scheduleErr:'Days must be in order: first call < second call < notice',exp:'Export Excel',tExp:'Backup downloaded',tLib:'Could not load the Excel tool, please try again',tPerm:'You do not have permission to edit',xC:'Contracts',xI:'Invoices',xP:'Payments',xN:'Notices',st_paid:'Paid',st_late:'Overdue',st_open:'Not yet due'}};
+let L=read('tus-lang')==='en'?'en':'ar';
+const t=(k,v)=>{let s=T[L][k]??T.ar[k]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+function applyLang(){const h=document.documentElement;h.lang=L;h.dir=L==='ar'?'rtl':'ltr';document.title=t('app');document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('b-lang').textContent=L==='ar'?'English':'العربية';themeLabel();if(!loaded()&&!$('status').dataset.err)$('status').textContent=t('loading');render()}
+$('b-lang').onclick=()=>{L=L==='ar'?'en':'ar';store('tus-lang',L);applyLang()};
+const curTheme=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+function themeLabel(){$('b-theme').textContent=curTheme()==='dark'?t('light'):t('dark')}
+$('b-theme').onclick=()=>{const n=curTheme()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;store('tus-theme',n);themeLabel()};
+
+// ---------- settings
+const SD={cc:'',fin:'',signer:'',signerEn:'',phone:'',gm:'',gmEn:'',iban:'',cr:''};
+const st=k=>(S[k]!==undefined&&S[k]!=='')?S[k]:SD[k];
+
+// ---------- calculations
+const rev=c=>(+c.guards||0)*(+c.price||0)+(+c.other||0);
+const cost=c=>(+c.sal||0)+(+c.exp||0);
+const months=c=>{const s=pd(c.start),e=pd(c.end);if(!s||!e)return 0;return Math.max(0,Math.round(((e-s)/864e5+1)/30.4375))};
+const elapsed=c=>{const s=pd(c.start),tt=pd(today()),e=pd(c.end);if(!s||!e||tt<s)return 0;return Math.min(months(c),(((tt>e?e:tt)-s)/864e5+1)/30.4375)};
+const dueFor=(c,issue)=>!c||!issue?'':c.terms==='days'?addD(issue,+c.days||0):eom(issue);
+const paidOf=id=>Object.values(P).filter(p=>p.invoiceId===id).reduce((a,p)=>a+(+p.amount||0),0);
+function inv(id){const v=I[id],paid=paidOf(id),bal=Math.round(((+v.amount||0)-paid)*100)/100,d=dd(v.due,today());return{...v,id,paid,bal,d,state:bal<=0.009?'paid':d<0?'late':'open',c:C[v.contractId]}}
+const allInv=()=>Object.keys(I).map(inv).sort((a,b)=>(a.issue<b.issue?1:-1));
+const clientName=c=>c?(c.client+(c.site?' – '+c.site:'')):t('deleted');
+const sortedC=()=>Object.entries(C).sort((a,b)=>(a[1].serial>b[1].serial?1:-1));
+const nextSerial=()=>{const m=Object.values(C).map(c=>+(String(c.serial||'').match(/(\d+)$/)||[0,0])[1]);return 'TUS-C-'+String((m.length?Math.max(...m):0)+1).padStart(5,'0')};
+const nextNotice=y=>{const m=Object.values(N).filter(n=>String(n.no||'').includes('-'+y+'-')).map(n=>+(String(n.no).match(/(\d+)$/)||[0,0])[1]);return 'TUS-N-'+y+'-'+String((m.length?Math.max(...m):0)+1).padStart(3,'0')};
+
+// ---------- correspondence (in the contract's language)
+const W={ar:{hi:c=>'السادة/ '+c.client+'        المحترمين\n\nالسلام عليكم ورحمة الله وبركاته،\n\n',
+ ref:v=>'الفاتورة رقم '+v.no+(v.period?' (الفترة: '+v.period+')':'')+' بمبلغ ('+fm(v.bal)+') ريال',
+ get bank(){return 'على حساب الشركة لدى بنك البلاد (الآيبان: '+st('iban')+')، مع إرفاق إيصال التحويل ردًا على هذا البريد.'},
+ sig:()=>'\n\nشاكرين لكم تعاونكم،\n\n'+st('signer')+'\nالإدارة المالية\nشركة تسلم المتحدة للحراسات الأمنية\n'+st('fin')+' – '+st('phone'),
+ invoice:v=>({sub:'فاتورة رقم '+v.no+(v.period?' – '+v.period:''),body:'مرفق لكم الفاتورة الضريبية رقم '+v.no+(v.period?' عن الفترة '+v.period:'')+' بمبلغ ('+fm(v.amount)+') ريال شامل ضريبة القيمة المضافة، وتستحق السداد بتاريخ '+fd(v.due)+'م.\n\nنأمل التكرم بالسداد في موعده '+'على حساب الشركة لدى بنك البلاد (الآيبان: '+st('iban')+')، مع إرفاق إيصال التحويل ردًا على هذا البريد.'}),
+ pre:v=>({sub:'تذكير بموعد استحقاق الفاتورة '+v.no,body:'نود تذكيركم بأن '+W.ar.ref(v)+' تستحق السداد بتاريخ '+fd(v.due)+'م.\n\nنأمل التكرم بالسداد '+W.ar.bank}),
+ due:v=>({sub:'استحقاق الفاتورة '+v.no+' اليوم',body:'نود إحاطتكم بأن '+W.ar.ref(v)+' مستحقة السداد اليوم '+fd(v.due)+'م.\n\nنأمل التكرم بالسداد '+W.ar.bank}),
+ late:v=>({sub:'متابعة سداد الفاتورة '+v.no,body:'نود إحاطتكم بأن '+W.ar.ref(v)+' لا تزال غير مسددة حتى تاريخه، وقد مضى على تاريخ استحقاقها ('+(-v.d)+') يومًا.\n\nنأمل التكرم بسداد المبلغ المستحق '+W.ar.bank+'\n\nوفي حال تم السداد، نأمل إرسال إيصال التحويل للتحديث.'}),
+ notice:(v,n)=>({sub:'إنذار رسمي رقم '+n.no+' – الفاتورة '+v.no,body:'مرفق لكم الإنذار الرسمي رقم '+n.no+' بخصوص '+W.ar.ref(v)+'، والمستحقة منذ '+fd(v.due)+'م.\n\nنأمل التكرم بالسداد في موعد أقصاه '+fd(n.deadline)+'م '+W.ar.bank})},
+en:{hi:c=>'Dear '+c.client+',\n\n',
+ ref:v=>'invoice no. '+v.no+(v.period?' (period: '+v.period+')':'')+' for SAR '+fm(v.bal),
+ get bank(){return 'to our account at Bank Albilad (IBAN: '+st('iban')+'), and reply to this email with the transfer receipt.'},
+ sig:()=>'\n\nThank you for your cooperation.\n\nKind regards,\n'+st('signerEn')+'\nFinance Department\nTeslm Almuttahida Company for Security Services\n'+st('fin')+' – '+st('phone'),
+ invoice:v=>({sub:'Invoice '+v.no+(v.period?' – '+v.period:''),body:'Please find attached tax invoice no. '+v.no+(v.period?' for the period '+v.period:'')+' for SAR '+fm(v.amount)+' including VAT, due on '+fd(v.due)+'.\n\nPlease make the payment by the due date to our account at Bank Albilad (IBAN: '+st('iban')+'), and reply to this email with the transfer receipt.'}),
+ pre:v=>({sub:'Payment reminder – invoice '+v.no,body:'This is a reminder that '+W.en.ref(v)+' is due on '+fd(v.due)+'.\n\nPlease transfer the payment '+W.en.bank}),
+ due:v=>({sub:'Invoice '+v.no+' is due today',body:'We would like to remind you that '+W.en.ref(v)+' is due today, '+fd(v.due)+'.\n\nPlease transfer the payment '+W.en.bank}),
+ late:v=>({sub:'Overdue payment – invoice '+v.no,body:'Our records show that '+W.en.ref(v)+' remains unpaid. It was due on '+fd(v.due)+', '+(-v.d)+' days ago.\n\nPlease transfer the outstanding amount '+W.en.bank+'\n\nIf you have already paid, please send us the transfer receipt so we can update our records.'}),
+ notice:(v,n)=>({sub:'Formal notice '+n.no+' – invoice '+v.no,body:'Please find attached formal notice no. '+n.no+' regarding '+W.en.ref(v)+', which has been due since '+fd(v.due)+'.\n\nPlease make the payment no later than '+fd(n.deadline)+' '+W.en.bank})}};
+function mail(kind,v,n){const c=v.c||{},lg=c.lang==='en'?'en':'ar',w=W[lg],m=w[kind](v,n);
+ const cc=[c.cc,st('cc')].filter(Boolean).join(', ');
+ return{to:c.email||'',cc,sub:m.sub,body:w.hi(c)+m.body+w.sig(),lg}}
+
+// ---------- notice document (shared by preview, Word and copy)
+function noticeBlocks(n){const c=C[n.contractId]||{},ar=n.lang!=='en',vs=n.invoiceIds.map(id=>I[id]?inv(id):null).filter(Boolean);
+ const tot=vs.reduce((a,v)=>a+v.bal,0),maxD=Math.max(0,...vs.map(v=>dd(n.date,v.due)));
+ const rows=[ar?['رقم الفاتورة','تاريخ الإصدار','تاريخ الاستحقاق','المبلغ المستحق (ريال)']:['Invoice no.','Issue date','Due date','Amount due (SAR)'],...vs.map(v=>[v.no,fd(v.issue),fd(v.due),fm(v.bal)])];
+ if(vs.length>1)rows.push([ar?'الإجمالي':'Total','','',fm(tot)]);
+ const B=[];
+ if(ar){B.push({t:'p',text:'شركة تسلم المتحدة للحراسات الأمنية',b:1,size:30,center:1,after:40},{t:'p',text:'سجل تجاري '+st('cr')+' – مكة المكرمة',size:20,center:1,border:'E3120B',after:200},
+  {t:'p',segs:[['التاريخ: ',{b:1}],[fd(n.date)+'م',{}],['        رقم الإنذار: ',{b:1}],[n.no,{}]]},
+  {t:'p',text:'السادة/ '+(c.client||'')+(c.site?' – '+c.site:'')+'        المحترمين',b:1,after:40},
+  ...((c.vat||c.cr)?[{t:'p',text:[c.vat?'الرقم الضريبي: '+c.vat:'',c.cr?'السجل التجاري: '+c.cr:''].filter(Boolean).join('   |   '),size:20}]:[]),
+  {t:'p',text:'الموضوع: إنذار رسمي بسداد مستحقات متأخرة',b:1,size:26,center:1,after:160},
+  {t:'p',text:'السلام عليكم ورحمة الله وبركاته،'},
+  {t:'table',head:1,widths:[2400,2400,2400,2400],rows},
+  {t:'p',text:'إشارةً إلى عقد تقديم خدمات الحراسات الأمنية المبرم بيننا'+(c.serial?' رقم ('+c.serial+')':'')+'، نود إحاطتكم علمًا بأن '+(vs.length>1?'الفواتير الموضحة بياناتها أعلاه لا تزال غير مسددة':'الفاتورة الموضحة بياناتها أعلاه لا تزال غير مسددة')+' حتى تاريخه، وقد مضى على تاريخ استحقاقها ('+maxD+') يومًا.'},
+  {t:'p',text:'وحرصًا منا على استمرار تعاوننا، نأمل منكم التكرم بسداد المبلغ المستحق خلال خمسة (5) أيام عمل من تاريخ هذا الخطاب، وبحد أقصى يوم '+fd(n.deadline)+'م، على حساب الشركة لدى بنك البلاد (الآيبان: '+st('iban')+')، مع إرفاق إيصال التحويل.'},
+  {t:'p',text:'ونود الإشارة إلى أن العقد يخوّل الشركة تعليق تقديم الخدمات في حال عدم السداد خلال المهلة المذكورة، وهو ما نأمل ألا نضطر إليه، وذلك اعتبارًا من يوم '+fd(n.susp)+'م.'},
+  {t:'p',text:'شاكرين لكم حسن تعاونكم، وتفضلوا بقبول فائق الاحترام والتقدير.',after:200},
+  {t:'p',text:'للتواصل بخصوص السداد: الإدارة المالية – '+st('fin')+' – '+st('phone'),size:20,after:240},
+  {t:'p',text:'شركة تسلم المتحدة للحراسات الأمنية',b:1,after:40},{t:'p',text:'المدير العام: '+st('gm'),after:40},{t:'p',text:'التوقيع: ..............................        الختم:',after:300},
+  {t:'table',widths:[9600],rows:[['إقرار استلام: استلمت أصل هذا الإنذار.\nالاسم: ..............................   الصفة: ..............................\nالتوقيع: ..............................   التاريخ: ....../....../..........']]})}
+ else{B.push({t:'p',text:'Teslm Almuttahida Company for Security Services',b:1,size:30,center:1,after:40},{t:'p',text:'Commercial Registration '+st('cr')+' – Makkah',size:20,center:1,border:'E3120B',after:200},
+  {t:'p',segs:[['Date: ',{b:1}],[fd(n.date),{}],['        Notice no.: ',{b:1}],[n.no,{}]]},
+  {t:'p',text:'To: '+(c.client||'')+(c.site?' – '+c.site:''),b:1,after:40},
+  ...((c.vat||c.cr)?[{t:'p',text:[c.vat?'VAT no.: '+c.vat:'',c.cr?'CR no.: '+c.cr:''].filter(Boolean).join('   |   '),size:20}]:[]),
+  {t:'p',text:'Subject: Formal notice of overdue payment',b:1,size:26,center:1,after:160},
+  {t:'p',text:'Dear Sir or Madam,'},
+  {t:'table',head:1,widths:[2400,2400,2400,2400],rows},
+  {t:'p',text:'With reference to the security guarding services contract between us'+(c.serial?' (no. '+c.serial+')':'')+', we would like to inform you that the '+(vs.length>1?'invoices':'invoice')+' listed above '+(vs.length>1?'remain':'remains')+' unpaid. '+maxD+' days have passed since the due date.'},
+  {t:'p',text:'To keep our cooperation running smoothly, please pay the amount due within five (5) business days of the date of this letter, and no later than '+fd(n.deadline)+', to our account at Bank Albilad (IBAN: '+st('iban')+'), and send us the transfer receipt.'},
+  {t:'p',text:'Please note that the contract entitles the company to suspend its services if payment is not received within this period. We hope this will not be necessary; if it is, the suspension will take effect from '+fd(n.susp)+'.'},
+  {t:'p',text:'Thank you for your cooperation.',after:200},
+  {t:'p',text:'For payment matters: Finance Department – '+st('fin')+' – '+st('phone'),size:20,after:240},
+  {t:'p',text:'Teslm Almuttahida Company for Security Services',b:1,after:40},{t:'p',text:'General Manager: '+st('gmEn'),after:40},{t:'p',text:'Signature: ..............................        Stamp:',after:300},
+  {t:'table',widths:[9600],rows:[['Acknowledgement of receipt: I received the original of this notice.\nName: ..............................   Position: ..............................\nSignature: ..............................   Date: ....../....../..........']]})}
+ return B}
+const blocksHTML=B=>B.map(b=>b.t==='table'?'<table>'+b.rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x).replace(/\n/g,'<br>')+'</td>').join('')+'</tr>').join('')+'</table><p></p>':'<p style="'+(b.center?'text-align:center;':'')+(b.b?'font-weight:700;':'')+(b.size?'font-size:'+(b.size/2)+'pt;':'')+(b.border?'border-bottom:2px solid #e3120b;padding-bottom:6px;':'')+'">'+(b.segs?b.segs.map(([x,o])=>o.b?'<b>'+esc(x)+'</b>':esc(x)).join(''):esc(b.text).replace(/\n/g,'<br>'))+'</p>').join('');
+const blocksText=B=>B.map(b=>b.t==='table'?b.rows.map(r=>r.join(' | ')).join('\n'):b.segs?b.segs.map(s=>s[0]).join(''):b.text).join('\n\n');
+
+// ---------- render
+function render(){renderDash();renderMail();renderToday();renderInv();renderCon()}
+function renderDash(){
+ const A=allInv(),open=A.filter(v=>v.state!=='paid'),late=A.filter(v=>v.state==='late');
+ const owed=open.reduce((a,v)=>a+v.bal,0),lateAmt=late.reduce((a,v)=>a+v.bal,0);
+ const m=today().slice(0,7),coll=Object.values(P).filter(p=>(p.date||'').startsWith(m)).reduce((a,p)=>a+(+p.amount||0),0);
+ const mp=Object.values(C).filter(c=>c.start<=today()&&c.end>=today()).reduce((a,c)=>a+rev(c)-cost(c),0);
+ $('h-title').textContent=!loaded()?'—':owed>0?t('owed')+f0(owed)+t('sar')+(lateAmt>0?t('ofLate')+f0(lateAmt)+t('lateW'):t('noneLate')):t('allPaid');
+ $('h-sub').textContent=t('asOf')+fd(today())+' · '+Object.keys(C).length+t('contractsN')+' · '+A.length+t('invoicesN');
+ $('kpis').innerHTML=[['kOwed',owed],['kLate',lateAmt,1],['kColl',coll],['kProfit',mp]].map(x=>'<div class="kpi'+(x[2]?' r':'')+'"><span>'+t(x[0])+'</span><b>'+fm(x[1])+'</b></div>').join('');
+ const by={};late.forEach(v=>{const n=v.c?v.c.client:'—',o=by[n]=by[n]||{n,amt:0,max:0,inv:[],phone:v.c?.phone};o.amt+=v.bal;o.max=Math.max(o.max,-v.d);o.inv.push(v.no)});
+ const lb=Object.values(by).sort((a,b)=>b.amt-a.amt);
+ $('late').innerHTML=lb.length?'<table class="stack"><thead><tr><th>'+t('thClient')+'</th><th>'+t('thInvs')+'</th><th>'+t('thAmt')+'</th><th>'+t('thOldest')+'</th></tr></thead><tbody>'+lb.map(x=>'<tr><td><b>'+esc(x.n)+'</b>'+(x.phone?'<br><span class="n mut">'+esc(x.phone)+'</span>':'')+'</td><td>'+x.inv.map(esc).join('، ')+'</td><td class="n">'+fm(x.amt)+'</td><td><span class="tag t-late">'+x.max+t('days')+'</span></td></tr>').join('')+'</tbody></table>':'<p class="empty">'+t('noLate')+'</p>';
+ const cl={};A.forEach(v=>{const n=v.c?v.c.client:'—',o=cl[n]=cl[n]||{n,paid:0,open:0,late:0};o.paid+=Math.min(v.paid,+v.amount||0);if(v.state==='late')o.late+=v.bal;else if(v.state==='open')o.open+=v.bal});
+ const cv=Object.values(cl),mx=Math.max(1,...cv.map(o=>o.paid+o.open+o.late));
+ $('coll').innerHTML=cv.length?cv.map(o=>'<div class="row"><span>'+esc(o.n)+'</span><div class="track"><i style="width:'+(o.paid/mx*100)+'%;background:var(--ok)"></i><i style="width:'+(o.open/mx*100)+'%;background:var(--sl)"></i><i style="width:'+(o.late/mx*100)+'%;background:var(--red)"></i></div><span class="n" style="font-size:14px">'+f0(o.open+o.late)+t('left')+'</span></div>').join(''):'<p class="empty">'+t('noInvYet')+'</p>';
+ const cs=sortedC();let S6=[0,0,0,0,0,0];
+ const rows=cs.map(([id,c])=>{const r=rev(c),k=cost(c),p=r-k,mo=months(c),el=elapsed(c),tot=p*mo,ern=p*el;[r,k,p,tot,ern,tot-ern].forEach((x,i)=>S6[i]+=x);
+  return '<tr><td><b>'+esc(c.client)+'</b>'+(c.site?'<br><span class="mut">'+esc(c.site)+'</span>':'')+'<br><span class="n mut" style="font-size:13px">'+esc(c.serial)+'</span></td><td class="n">'+fm(r)+'</td><td class="n">'+fm(k)+'</td><td class="n"><b>'+fm(p)+'</b></td><td class="n">'+(r?(p/r*100).toFixed(1):'0')+'%</td><td class="n">'+mo+'</td><td class="n"><b>'+fm(tot)+'</b></td><td class="n">'+fm(ern)+'</td><td class="n">'+fm(tot-ern)+'</td></tr>'});
+ $('prof').innerHTML=cs.length?'<thead><tr>'+['thContract','thRev','thCost','thProfit','thMargin','thMonths','thTotal','thEarned','thRemain'].map(k=>'<th>'+t(k)+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody><tfoot><tr><td>'+t('total')+'</td><td class="n">'+fm(S6[0])+'</td><td class="n">'+fm(S6[1])+'</td><td class="n">'+fm(S6[2])+'</td><td class="n">'+(S6[0]?(S6[2]/S6[0]*100).toFixed(1):'0')+'%</td><td></td><td class="n">'+fm(S6[3])+'</td><td class="n">'+fm(S6[4])+'</td><td class="n">'+fm(S6[5])+'</td></tr></tfoot>':'<tbody><tr><td class="empty">'+t('noCon')+'</td></tr></tbody>';
+ const nx=open.filter(v=>v.d>=0&&v.d<=60).sort((a,b)=>a.d-b.d);
+ $('next').innerHTML=nx.length?'<table class="stack"><thead><tr><th>'+t('thDue')+'</th><th>'+t('thClient')+'</th><th>'+t('thInv')+'</th><th>'+t('thBal')+'</th><th>'+t('thLeft')+'</th></tr></thead><tbody>'+nx.map(v=>'<tr><td class="n">'+fd(v.due)+'</td><td>'+esc(clientName(v.c))+'</td><td class="n">'+esc(v.no)+'</td><td class="n">'+fm(v.bal)+'</td><td>'+(v.d===0?'<span class="tag t-late">'+t('todayW')+'</span>':'<span class="tag t-wait">'+v.d+t('days')+'</span>')+'</td></tr>').join('')+'</tbody></table>':'<p class="empty">'+t('noNext')+'</p>';
+}
+// mail items: invoice not sent yet; reminder stages; notice issued but not emailed
+const num=(x,d)=>(x===undefined||x===null||x==='')?d:+x;
+const sch=c=>({iday:num(c&&c.issueDay,25),pre:num(c&&c.remPre,3),c1:num(c&&c.call1,1),c2:num(c&&c.call2,5),nt:num(c&&c.nAfter,10)});
+const MSTAGES=[{k:'pre',kind:'pre',l:'mPre'},{k:'due',kind:'due',l:'mDue'},{k:'late1',kind:'late',l:'mLate',hot:1}];
+function mStage(v){const s=sch(v.c),d=v.d;if(s.pre>0&&d>=1&&d<=s.pre)return MSTAGES[0];if(d===0)return MSTAGES[1];if(-d>=s.c1&&-d<s.nt)return MSTAGES[2];return null}
+function issueDate(c,ym){const[y,m]=ym.split('-').map(Number),last=new Date(y,m,0).getDate();let d=ds(new Date(y,m-1,Math.min(sch(c).iday,last)));while(isWk(d))d=addD(d,-1);return d}
+function issueTasks(){const ym=today().slice(0,7),out=[];sortedC().forEach(([id,c])=>{const d=issueDate(c,ym);if(today()<d||d<c.start||d>c.end)return;if(c.issued&&c.issued[ym])return;if(Object.values(I).some(v=>v.contractId===id&&v.issue>=addD(d,-10)))return;out.push({id,c,d})});return out}
+function mailItems(){const out=[];
+ allInv().forEach(v=>{if(!v.sentAt)out.push({v,k:'send',kind:'invoice',l:'mInvoice',cls:'inv'});
+  if(v.state==='paid')return;const s=mStage(v);if(s&&!(v.done&&v.done[s.k]))out.push({v,k:s.k,kind:s.kind,l:s.l,cls:s.hot?'hot':''})});
+ Object.entries(N).forEach(([nid,n])=>{if(n.mailed)return;const v0=n.invoiceIds.map(id=>I[id]?inv(id):null).filter(Boolean)[0];if(v0&&v0.state!=='paid')out.push({v:v0,k:'notice',nid,n,kind:'notice',l:'mNotice',cls:'hot'})});
+ return out}
+function mailCard(x){const m=mail(x.kind,x.v,x.n),v=x.v,att=x.kind==='invoice'||x.kind==='pre'||x.kind==='due'||x.kind==='late'?t('attInv',{no:v.no}):t('attNot',{no:x.n.no});
+ const href='mailto:'+encodeURIComponent(m.to)+'?'+(m.cc?'cc='+encodeURIComponent(m.cc)+'&':'')+'subject='+encodeURIComponent(m.sub)+'&body='+encodeURIComponent(m.body);
+ return '<div class="task '+x.cls+'" data-i="'+esc(v.id)+'" data-k="'+x.k+'"'+(x.nid?' data-n="'+esc(x.nid)+'"':'')+'><div><h3>'+t(x.l)+'</h3><div><b>'+esc(clientName(v.c))+'</b> · '+t('invW')+esc(v.no)+' · '+t('balW')+'<span class="n">'+fm(x.kind==='invoice'?v.amount:v.bal)+'</span></div><div class="mut">'+t('dueW')+fd(v.due)+(v.d<0?' · '+t('lateD',{d:-v.d}):'')+' · '+(m.to?esc(m.to):'<span style="color:var(--red)">'+t('noMail')+'</span>')+'</div></div>'+
+ '<div class="acts"><button class="s" data-a="show">'+t('showMail')+'</button>'+(m.to?'<a class="btn s" href="'+esc(href)+'">'+t('openMail')+'</a>':'')+'<button class="s p" data-a="sent">'+t('markSent')+'</button></div>'+
+ '<div class="mailbox"><dl><dt>'+t('to')+'</dt><dd data-c="to">'+esc(m.to||'—')+'</dd>'+(m.cc?'<dt>'+t('cc')+'</dt><dd data-c="cc">'+esc(m.cc)+'</dd>':'')+'<dt>'+t('subj')+'</dt><dd data-c="sub">'+esc(m.sub)+'</dd><dt>'+t('attach')+'</dt><dd>'+esc(att)+'</dd></dl><pre data-c="body"'+(m.lg==='ar'?' dir="rtl"':' dir="ltr"')+'>'+esc(m.body)+'</pre><div class="acts" style="margin-top:8px"><button class="s" data-a="cp" data-w="to">'+t('copyTo')+'</button><button class="s" data-a="cp" data-w="sub">'+t('copySub')+'</button><button class="s" data-a="cp" data-w="body">'+t('copyBody')+'</button></div></div></div>'}
+function renderMail(){const M=mailItems();$('cnt-mail').textContent=loaded()&&M.length?M.length:'';
+ $('mails').innerHTML=M.length?M.map(mailCard).join(''):'<p class="empty">'+t('noMails')+'</p>';
+ const lg=[];Object.values(I).forEach(v=>{if(v.sentAt)lg.push([v.sentAt,t('mInvoice')+' '+v.no,C[v.contractId]]);Object.entries(v.done||{}).forEach(([k,d])=>{const s=MSTAGES.find(s=>s.k===k);if(s)lg.push([d,t(s.l)+' '+v.no,C[v.contractId]])})});
+ Object.values(N).forEach(n=>{if(n.mailed)lg.push([n.mailed,t('mNotice')+' '+n.no,C[n.contractId]])});
+ lg.sort((a,b)=>a[0]<b[0]?1:-1);
+ $('sentlog').innerHTML=lg.length?'<table class="stack"><thead><tr><th>'+t('thDate')+'</th><th>'+t('subj')+'</th><th>'+t('thClient')+'</th></tr></thead><tbody>'+lg.slice(0,20).map(r=>'<tr><td class="n">'+fd(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(clientName(r[2]))+'</td></tr>').join('')+'</tbody></table>':'<p class="empty">'+t('noSent')+'</p>'}
+const CSTAGES=[{k:'call1',l:'cCall1'},{k:'call5',l:'cCall5'},{k:'late10',l:'cNotice',notice:1}];
+function cStage(v){const s=sch(v.c),x=-v.d;if(x>=s.nt)return CSTAGES[2];if(x>=s.c2)return CSTAGES[1];if(x>=s.c1)return CSTAGES[0];return null}
+function renderToday(){$('t-date').textContent=fd(today());
+ const IT=issueTasks(),X=allInv().filter(v=>v.state!=='paid').map(v=>({v,s:cStage(v)})).filter(x=>x.s&&!(x.v.done&&x.v.done[x.s.k])).sort((a,b)=>a.v.d-b.v.d);
+ $('cnt-today').textContent=loaded()&&(X.length+IT.length)?X.length+IT.length:'';
+ const itH=IT.map(x=>'<div class="task inv"><div><h3>'+t('issueTask')+'</h3><div><b>'+esc(clientName(x.c))+'</b> · '+esc(x.c.serial)+'</div><div class="mut">'+t('issueOn')+fd(x.d)+' · '+t('expAmt')+'<span class="n">'+fm(rev(x.c)*1.15)+'</span></div></div><div class="acts"><button class="s p" data-newinv="'+esc(x.id)+'" data-d="'+x.d+'">'+t('addThisInv')+'</button><button class="s" data-issued="'+esc(x.id)+'">'+t('markDone')+'</button></div></div>').join('');
+ $('tasks').innerHTML=(X.length||IT.length)?itH+X.map(({v,s})=>{const c=v.c||{},has=Object.values(N).some(n=>n.invoiceIds.includes(v.id));
+  return '<div class="task hot" data-i="'+esc(v.id)+'" data-k="'+s.k+'"><div><h3>'+t(s.l)+'</h3><div><b>'+esc(clientName(c))+'</b> · '+t('invW')+esc(v.no)+' · '+t('balW')+'<span class="n">'+fm(v.bal)+'</span></div><div class="mut">'+t('dueW')+fd(v.due)+' · '+t('lateD',{d:-v.d})+(c.contact?' · '+esc(c.contact):'')+(c.phone?' · '+t('phoneW')+'<span class="n">'+esc(c.phone)+'</span>':'')+'</div></div><div class="acts">'+(c.phone?'<a class="btn s" href="tel:'+esc(c.phone)+'">'+esc(c.phone)+'</a>':'')+(s.notice&&!has?'<button class="s p" data-not="'+esc(v.id)+'">'+t('makeNotice')+'</button>':'')+'<button class="s" data-a="done">'+t('markDone')+'</button></div></div>'}).join(''):'<p class="empty">'+t('noTasks')+'</p>';
+ const ns=Object.entries(N).sort((a,b)=>a[1].no<b[1].no?1:-1);
+ $('nlog').innerHTML=ns.length?'<table class="stack"><thead><tr><th>'+t('thNo')+'</th><th>'+t('thDate')+'</th><th>'+t('thClient')+'</th><th>'+t('thInvs')+'</th><th>'+t('thDeadline')+'</th><th></th></tr></thead><tbody>'+ns.map(([id,n])=>'<tr><td class="n"><b>'+esc(n.no)+'</b></td><td class="n">'+fd(n.date)+'</td><td>'+esc(clientName(C[n.contractId]))+'</td><td>'+n.invoiceIds.map(i=>esc(I[i]?.no||'—')).join('، ')+'</td><td class="n">'+fd(n.deadline)+'</td><td><button class="s" data-renot="'+esc(id)+'">Word</button></td></tr>').join('')+'</tbody></table>':'<p class="empty">'+t('noNotices')+'</p>'}
+function renderInv(){const f=$('f-inv').value,A=allInv().filter(v=>f==='all'||(f==='open'?v.state!=='paid':v.state===f));
+ $('invt').innerHTML='<thead><tr>'+['thInv','thClient','thIssue','thDue','thAmt','thPaid','thBal','thState',''].map(k=>'<th>'+(k?t(k):'')+'</th>').join('')+'</tr></thead><tbody>'+(A.length?A.map(v=>{const stt=v.state==='paid'?'<span class="tag t-ok">'+t('stPaid')+'</span>':v.state==='late'?'<span class="tag t-late">'+t('stLate')+(-v.d)+t('days')+'</span>':'<span class="tag t-wait">'+(v.d===0?t('stToday'):t('stLeft')+v.d+t('days'))+'</span>';
+  const ps=Object.values(P).filter(p=>p.invoiceId===v.id).map(p=>fd(p.date)+': '+fm(p.amount)).join(' · ');
+  return '<tr><td class="n"><b>'+esc(v.no)+'</b>'+(v.period?'<br><span class="mut" style="font-size:13px">'+esc(v.period)+'</span>':'')+'<br><span class="mut" style="font-size:12px">'+(v.sentAt?t('sentW')+fd(v.sentAt):t('notSent'))+'</span></td><td>'+esc(clientName(v.c))+'</td><td class="n">'+fd(v.issue)+'</td><td class="n">'+fd(v.due)+'</td><td class="n">'+fm(v.amount)+'</td><td class="n">'+fm(v.paid)+(ps?'<br><span class="mut" style="font-size:12px">'+esc(ps)+'</span>':'')+'</td><td class="n"><b>'+fm(v.bal)+'</b></td><td>'+stt+'</td><td><div style="display:flex;gap:6px;flex-wrap:wrap">'+(v.state!=='paid'?'<button class="s p" data-pay="'+esc(v.id)+'">'+t('pay')+'</button>':'')+(v.state==='late'?'<button class="s" data-not="'+esc(v.id)+'">'+t('notice')+'</button>':'')+'<button class="s" data-ei="'+esc(v.id)+'">'+t('edit')+'</button></div></td></tr>'}).join(''):'<tr><td class="empty" colspan="9">'+t('noInv')+'</td></tr>')+'</tbody>'}
+function renderCon(){const cs=sortedC();
+ $('cont').innerHTML='<thead><tr>'+['thSerial','thClient','thPeriod','thGuards','thRev','thTerms','thContact',''].map(k=>'<th>'+(k?t(k):'')+'</th>').join('')+'</tr></thead><tbody>'+(cs.length?cs.map(([id,c])=>{const live=c.start<=today()&&c.end>=today();
+  return '<tr><td class="n"><b>'+esc(c.serial)+'</b><br>'+(live?'<span class="tag t-ok">'+t('live')+'</span>':c.start>today()?'<span class="tag t-wait">'+t('notYet')+'</span>':'<span class="tag t-late">'+t('ended')+'</span>')+'</td><td><b>'+esc(c.client)+'</b>'+(c.site?'<br>'+esc(c.site):'')+'</td><td class="n">'+fd(c.start)+'<br>'+fd(c.end)+'</td><td class="n">'+esc(c.guards)+' × '+fm(c.price)+'</td><td class="n">'+fm(rev(c))+'</td><td>'+(c.terms==='days'?esc(c.days)+t('termsDays'):t('termsEom'))+'<br><span class="mut" style="font-size:13px">'+t('schedShort',{i:sch(c).iday,n:sch(c).nt})+'</span></td><td>'+(c.email?esc(c.email):'<span style="color:var(--red)">'+t('noEmail')+'</span>')+(c.phone?'<br><span class="n">'+esc(c.phone)+'</span>':'')+'</td><td><button class="s" data-ec="'+esc(id)+'">'+t('edit')+'</button></td></tr>'}).join(''):'<tr><td class="empty" colspan="8">'+t('noConAdd')+'</td></tr>')+'</tbody>'}
+
+// ---------- routing
+const VIEWS=['dash','mail','today','invoices','contracts'];
+function route(){const h=(location.hash||'#dash').slice(1),v=VIEWS.includes(h)?h:'dash';VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v))}
+addEventListener('hashchange',route);route();
+
+// ---------- writes
+async function put(path,data,msg){if(!db){toast(t('tNoDb'));return false}try{await db.doc(path).set(data);if(msg)toast(msg);return true}catch(e){toast(/perm|denied|forbid/i.test((e.code||'')+(e.message||''))?t('tPerm'):t('tErr')+(e.message||e.code||''));return false}}
+// ---------- Excel backup (one file, a sheet per table)
+let xl=null;
+const loadXL=()=>xl||(xl=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=()=>{xl=null;no()};document.head.appendChild(sc)}));
+$('b-exp').onclick=async()=>{if(!dl)return toast(t('tNoDl'));let X;try{X=await loadXL()}catch(e){return toast(t('tLib'))}
+ const ar=L==='ar',H=(a,e)=>ar?a:e,wb=X.utils.book_new();
+ const add=(name,rows,w)=>{const sh=X.utils.aoa_to_sheet(rows);sh['!cols']=w.map(x=>({wch:x}));X.utils.book_append_sheet(wb,sh,name)};
+ add(t('xC'),[[H('رقم العقد','Contract no.'),H('العميل','Client'),H('الموقع','Site'),H('السجل التجاري','CR'),H('الرقم الضريبي','VAT no.'),H('البريد المالي','Finance email'),H('نسخة','CC'),H('المسؤول','Contact'),H('الجوال','Mobile'),H('لغة المراسلات','Language'),H('البداية','Start'),H('النهاية','End'),H('الحراس','Guards'),H('سعر الحارس','Price per guard'),H('إيرادات أخرى','Other revenue'),H('الموظفين','Staff'),H('الرواتب','Salaries'),H('مصاريف أخرى','Other costs'),H('الإيراد الشهري','Monthly revenue'),H('التكلفة الشهرية','Monthly cost'),H('الربح الشهري','Monthly profit'),H('المدة (شهر)','Months'),H('ربح العقد كامل','Full-term profit'),H('شروط السداد','Terms'),H('ملاحظات','Notes')],
+  ...sortedC().map(([id,c])=>[c.serial,c.client,c.site||'',c.cr||'',c.vat||'',c.email||'',c.cc||'',c.contact||'',c.phone||'',c.lang||'ar',c.start,c.end,+c.guards||0,+c.price||0,+c.other||0,+c.staff||0,+c.sal||0,+c.exp||0,rev(c),cost(c),rev(c)-cost(c),months(c),(rev(c)-cost(c))*months(c),c.terms==='days'?c.days+t('termsDays'):t('termsEom'),c.notes||''])],[14,30,20,14,18,26,22,16,14,8,12,12,8,12,12,8,12,12,14,14,14,8,16,18,30]);
+ add(t('xI'),[[H('رقم الفاتورة','Invoice no.'),H('رقم العقد','Contract no.'),H('العميل','Client'),H('الإصدار','Issued'),H('الاستحقاق','Due'),H('الفترة','Period'),H('المبلغ','Amount'),H('المدفوع','Paid'),H('المتبقي','Balance'),H('الحالة','Status'),H('تاريخ الإرسال','Sent on'),H('ملاحظات','Notes')],
+  ...allInv().map(v=>[v.no,v.c?.serial||'',clientName(v.c),v.issue,v.due,v.period||'',+v.amount||0,v.paid,v.bal,t('st_'+v.state),v.sentAt||'',v.notes||''])],[14,14,34,12,12,22,14,14,14,14,12,30]);
+ add(t('xP'),[[H('رقم الفاتورة','Invoice no.'),H('العميل','Client'),H('التاريخ','Date'),H('المبلغ','Amount'),H('المرجع','Reference')],
+  ...Object.values(P).sort((a,b)=>(a.date||'')<(b.date||'')?1:-1).map(p=>{const v=I[p.invoiceId];return[v?.no||'',clientName(v?C[v.contractId]:null),p.date||'',+p.amount||0,p.ref||'']})],[14,34,12,14,40]);
+ add(t('xN'),[[H('رقم الإنذار','Notice no.'),H('التاريخ','Date'),H('العميل','Client'),H('الفواتير','Invoices'),H('آخر موعد','Deadline'),H('التعليق','Suspension'),H('أُرسل بالإيميل','Emailed')],
+  ...Object.values(N).sort((a,b)=>a.no<b.no?1:-1).map(n=>[n.no,n.date,clientName(C[n.contractId]),n.invoiceIds.map(i=>I[i]?.no||'').join(', '),n.deadline,n.susp,n.mailed||''])],[18,12,34,22,12,12,12]);
+ wb.Workbook={Views:[{RTL:ar}]};
+ const out=X.write(wb,{bookType:'xlsx',type:'array'});
+ try{await dl.save({filename:H('نسخة احتياطية - نظام التحصيل - ','Collections backup - ')+today()+'.xlsx',data:new Blob([out])});toast(t('tExp'))}catch(e){toast(e&&e.code==='declined'?t('tDlDeclined'):t('tNoDl'))}};
+// contract dialog
+const CF=['client','site','serial','cr','vat','email','cc','contact','phone','lang','start','end','guards','price','other','staff','sal','exp','terms','days','issueDay','remPre','call1','call2','nAfter','notes'];
+let editC=null;
+function calcC(){const c={};CF.forEach(k=>c[k]=$('c-'+k).value);const r=rev(c),k=cost(c),mo=months(c);$('c-calc').textContent=c.start&&c.end?t('calcCon',{r:fm(r),p:fm(r-k),m:mo,t:fm((r-k)*mo)}):t('calcNeed');$('c-days').disabled=$('c-terms').value!=='days'}
+function openC(id){editC=id||null;const c=id?{...C[id]}:{serial:nextSerial(),other:0,exp:0,terms:'eom',days:45,lang:'ar'};const sd=sch(c);c.issueDay=sd.iday;c.remPre=sd.pre;c.call1=sd.c1;c.call2=sd.c2;c.nAfter=sd.nt;CF.forEach(k=>$('c-'+k).value=c[k]??'');if(!$('c-lang').value)$('c-lang').value='ar';$('fc-t').textContent=id?t('editCon')+c.serial:t('newCon');$('c-del').hidden=!id;calcC();$('dlg-con').showModal()}
+$('fc').addEventListener('input',calcC);$('add-con').onclick=()=>openC();$('c-cancel').onclick=()=>$('dlg-con').close();
+$('fc').addEventListener('submit',async e=>{e.preventDefault();const c={...(editC?C[editC]:{})};CF.forEach(k=>c[k]=$('c-'+k).value.trim());['guards','price','other','staff','sal','exp','days','issueDay','remPre','call1','call2','nAfter'].forEach(k=>c[k]=+c[k]||0);c.issueDay=Math.min(31,Math.max(1,c.issueDay||25));c.call1=c.call1||1;
+ if(c.end<c.start)return toast(t('tEndBefore'));if(!(c.call1<c.call2&&c.call2<c.nAfter))return toast(t('scheduleErr'));if(!editC)c.serial=nextSerial();c.updated=new Date().toISOString();
+ if(await put('contracts/'+(editC||'c'+Date.now().toString(36)),c,editC?t('tSaved'):t('tAddedCon')+c.serial))$('dlg-con').close()});
+// invoice dialog
+let editI=null;
+function conOpts(sel){$('i-con').innerHTML='<option value="">'+t('pick')+'</option>'+sortedC().map(([id,c])=>'<option value="'+esc(id)+'"'+(id===sel?' selected':'')+'>'+esc(c.serial+' · '+clientName(c))+'</option>').join('')}
+function openI(id){editI=id||null;const v=id?I[id]:{issue:today()};conOpts(v.contractId);$('i-no').value=v.no||'';$('i-issue').value=v.issue||'';$('i-due').value=v.due||dueFor(C[v.contractId],v.issue);$('i-period').value=v.period||'';$('i-amt').value=v.amount??'';$('i-notes').value=v.notes||'';$('i-calc').textContent=t('dueHint');$('fi-t').textContent=id?t('editInv')+v.no:t('newInv');$('i-del').hidden=!id;$('dlg-inv').showModal()}
+const autoDue=()=>{const c=C[$('i-con').value];if(c&&$('i-issue').value){$('i-due').value=dueFor(c,$('i-issue').value);$('i-calc').textContent=t('dueAuto',{d:fd($('i-due').value)})}};
+$('i-con').onchange=autoDue;$('i-issue').onchange=autoDue;
+$('add-inv').onclick=()=>{if(!Object.keys(C).length)return toast(t('tAddConFirst'));openI()};$('i-cancel').onclick=()=>$('dlg-inv').close();
+$('fi').addEventListener('submit',async e=>{e.preventDefault();const v={...(editI?I[editI]:{}),no:$('i-no').value.trim(),contractId:$('i-con').value,issue:$('i-issue').value,due:$('i-due').value,period:$('i-period').value.trim(),amount:+$('i-amt').value||0,notes:$('i-notes').value.trim(),updated:new Date().toISOString()};
+ if(!editI&&Object.values(I).some(x=>x.no===v.no))return toast(t('tDup'));
+ if(await put('invoices/'+(editI||'i'+Date.now().toString(36)),v,t('tSaved')))$('dlg-inv').close()});
+// payment dialog
+let payI=null;
+function openP(id){payI=id;const v=inv(id);$('fp-t').textContent=t('payOn')+v.no;$('p-amt').value=v.bal.toFixed(2);$('p-date').value=today();$('p-ref').value='';$('p-calc').textContent=t('balBefore',{b:fm(v.bal)});$('dlg-pay').showModal()}
+$('p-cancel').onclick=()=>$('dlg-pay').close();
+$('fp').addEventListener('submit',async e=>{e.preventDefault();if(await put('payments/p'+Date.now().toString(36),{invoiceId:payI,amount:+$('p-amt').value||0,date:$('p-date').value,ref:$('p-ref').value.trim(),created:new Date().toISOString()},t('tPaySaved')))$('dlg-pay').close()});
+// settings
+const SF=['cc','fin','signer','signerEn','phone','gm','gmEn','iban','cr'];
+const fillS=()=>SF.forEach(k=>{const e=$('s-'+k);if(document.activeElement!==e)e.value=st(k)});
+$('fs').addEventListener('submit',async e=>{e.preventDefault();const o={};SF.forEach(k=>o[k]=$('s-'+k).value.trim());await put('settings/main',o,t('tSaved'))});
+// notice dialog
+let NN=null;
+function draft(){return{...NN,date:$('n-date').value,deadline:$('n-deadline').value,susp:$('n-susp').value,lang:$('n-lang').value}}
+function prevN(){const n=draft();$('n-prev').dir=n.lang==='ar'?'rtl':'ltr';$('n-prev').innerHTML=blocksHTML(noticeBlocks(n))}
+function openN(invId,existing){const v=inv(invId),c=v.c||{};
+ if(existing){NN={...N[existing],id:existing}}
+ else{const d=today(),dl5=addBiz(d,5);let sp=addD(dl5,1);while(isWk(sp))sp=addD(sp,1);
+  const ids=allInv().filter(x=>x.contractId===v.contractId&&x.state==='late').map(x=>x.id);
+  NN={id:null,no:nextNotice(d.slice(0,4)),contractId:v.contractId,invoiceIds:ids.length?ids:[invId],date:d,deadline:dl5,susp:sp,lang:c.lang==='en'?'en':'ar'}}
+ $('n-date').value=NN.date;$('n-deadline').value=NN.deadline;$('n-susp').value=NN.susp;$('n-lang').value=NN.lang;$('fn-t').textContent=t('notFor')+NN.no;prevN();$('dlg-not').showModal()}
+$('fn').addEventListener('input',prevN);
+$('n-date').addEventListener('change',()=>{const d=$('n-date').value;if(!d)return;const dl5=addBiz(d,5);let sp=addD(dl5,1);while(isWk(sp))sp=addD(sp,1);$('n-deadline').value=dl5;$('n-susp').value=sp;prevN()});
+$('n-cancel').onclick=()=>$('dlg-not').close();
+$('n-copy').onclick=async()=>{try{await navigator.clipboard.writeText(blocksText(noticeBlocks(draft())));toast(t('tCopied'))}catch(e){toast(t('tCopyFail'))}};
+$('fn').addEventListener('submit',async e=>{e.preventDefault();const n=draft(),c=C[n.contractId]||{};
+ const bytes=docx(noticeBlocks(n),n.lang==='ar'),name=n.no+' - '+(c.client||'').replace(/[\\/:*?"<>|]/g,'')+'.docx';
+ let ok=true;if(dl){try{await dl.save({filename:name,data:new Blob([bytes])})}catch(err){ok=false;toast(err&&err.code==='declined'?t('tDlDeclined'):t('tNoDl'))}}else{ok=false;toast(t('tNoDl'))}
+ const rec={no:n.no,contractId:n.contractId,invoiceIds:n.invoiceIds,date:n.date,deadline:n.deadline,susp:n.susp,lang:n.lang,mailed:NN.mailed||'',created:NN.created||new Date().toISOString()};
+ const saved=await put('notices/'+(NN.id||'n'+Date.now().toString(36)),rec,ok?t('tNotice')+n.no:'');if(saved&&ok)$('dlg-not').close()});
+// delete confirm
+let delFn=null;
+function ask(q,m,fn,ok){$('o-t').textContent=q;$('o-m').textContent=m;delFn=fn;$('fo').querySelector('button[type=submit]').textContent=ok||t('yesDel');$('dlg-ok').showModal()}
+$('o-no').onclick=()=>$('dlg-ok').close();
+$('fo').addEventListener('submit',async e=>{e.preventDefault();$('dlg-ok').close();try{const m=await delFn();toast(typeof m==='string'?m:t('tDel'))}catch(err){toast(t('tErr')+(err.message||''))}});
+$('c-del').onclick=()=>{const id=editC;$('dlg-con').close();ask(t('delConQ',{s:C[id].serial}),t('delConM'),()=>db.doc('contracts/'+id).delete())};
+$('i-del').onclick=()=>{const id=editI;$('dlg-inv').close();ask(t('delInvQ',{s:I[id].no}),t('delInvM'),async()=>{for(const[pid,p]of Object.entries(P))if(p.invoiceId===id)await db.doc('payments/'+pid).delete();await db.doc('invoices/'+id).delete()})};
+// clicks
+$('f-inv').onchange=renderInv;
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.ec)return openC(b.dataset.ec);if(b.dataset.ei)return openI(b.dataset.ei);if(b.dataset.pay)return openP(b.dataset.pay);if(b.dataset.not)return openN(b.dataset.not);
+ if(b.dataset.newinv){const c=C[b.dataset.newinv];openI();$('i-con').value=b.dataset.newinv;$('i-issue').value=b.dataset.d;autoDue();$('i-amt').value=(Math.round(rev(c)*1.15*100)/100).toFixed(2);return}
+ if(b.dataset.issued){const id=b.dataset.issued,ym=today().slice(0,7);return put('contracts/'+id,{...C[id],issued:{...(C[id].issued||{}),[ym]:today()}},t('tDone'))}
+ if(b.dataset.renot){const n=N[b.dataset.renot];return openN(n.invoiceIds[0],b.dataset.renot)}
+ const a=b.dataset.a;if(!a)return;const tk=b.closest('.task');if(!tk)return;const id=tk.dataset.i,k=tk.dataset.k;
+ if(a==='show')tk.classList.toggle('open');
+ else if(a==='cp'){const el=tk.querySelector('[data-c="'+b.dataset.w+'"]');try{await navigator.clipboard.writeText(el?el.textContent:'');toast(t('tCopied'))}catch(err){tk.classList.add('open');toast(t('tCopyFail'))}}
+ else if(a==='sent'){if(k==='send')await put('invoices/'+id,{...I[id],sentAt:today()},t('tDone'));else if(k==='notice'){const nid=tk.dataset.n;await put('notices/'+nid,{...N[nid],mailed:today()},t('tDone'))}else await put('invoices/'+id,{...I[id],done:{...(I[id].done||{}),[k]:today()}},t('tDone'))}
+ else if(a==='done')await put('invoices/'+id,{...I[id],done:{...(I[id].done||{}),[k]:today()}},t('tDone'))});
+
+// ---------- data: kept on this device only (localStorage), with backup / restore files
+const KEY='tus-data-v1',BK='tus-lastbackup',COLS=['contracts','invoices','payments','notices','settings'];
+let DATA;try{DATA=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){DATA=null}
+if(!DATA||typeof DATA!=='object')DATA={};COLS.forEach(c=>{if(!DATA[c]||typeof DATA[c]!=='object')DATA[c]={}});
+const LS={};
+const snap=c=>({docs:Object.entries(DATA[c]).map(([id,d])=>({id,data:()=>d}))});
+const emit=c=>(LS[c]||[]).forEach(f=>f(snap(c)));
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(DATA));return true}catch(e){toast(t('stFull')+(e.message||''));return false}}
+db={collection:c=>({onSnapshot:(cb)=>{(LS[c]=LS[c]||[]).push(cb);cb(snap(c));return()=>{}}}),
+ doc:p=>{const[c,id]=p.split('/');return{set:async v=>{DATA[c][id]=JSON.parse(JSON.stringify(v));if(!persist())throw new Error('storage');emit(c)},delete:async()=>{delete DATA[c][id];persist();emit(c)}}}};
+dl={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},5000);return{status:'saved'}}};
+const on=(name,store,key)=>db.collection(name).onSnapshot(s=>{for(const k in store)delete store[k];s.docs.forEach(d=>store[d.id]=d.data());got[key]=1;render();bkNote()});
+on('contracts',C,'c');on('invoices',I,'i');on('payments',P,'p');on('notices',N,'n');
+db.collection('settings').onSnapshot(s=>{for(const k in S)delete S[k];const d=s.docs.find(x=>x.id==='main');if(d)Object.assign(S,d.data());got.s=1;fillS();render()});
+function bkNote(){const has=Object.keys(DATA.contracts).length+Object.keys(DATA.invoices).length,lb=read(BK),b=$('bk');
+ if(!has){b.hidden=false;$('bk-t').textContent=t('firstRun');$('bk-go').hidden=true;return}
+ $('bk-go').hidden=false;const age=lb?dd(today(),lb):null;
+ if(age===null||age>=7){b.hidden=false;$('bk-t').textContent=age===null?t('bkNever'):t('bkOld',{d:age})}else b.hidden=true}
+async function backup(){const out={app:'tus-collections',version:1,savedAt:new Date().toISOString(),data:DATA};
+ await dl.save({filename:(L==='ar'?'نسخة احتياطية - نظام التحصيل - ':'Collections backup - ')+today()+'.json',data:new Blob([JSON.stringify(out,null,1)],{type:'application/json'})});
+ store(BK,today());toast(t('tBak'));bkNote()}
+$('b-bak').onclick=backup;$('bk-go').onclick=backup;
+$('b-res').onclick=()=>$('f-res').click();
+$('f-res').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(err){return toast(t('resBad'))}
+ if(!o||o.app!=='tus-collections'||!o.data||typeof o.data.contracts!=='object')return toast(t('resBad'));
+ ask(t('resQ'),t('resM',{f:f.name,d:fd((o.savedAt||'').slice(0,10))}),async()=>{const nd={};COLS.forEach(c=>nd[c]=o.data[c]&&typeof o.data[c]==='object'?o.data[c]:{});DATA=nd;persist();COLS.forEach(emit);fillS();render();bkNote();return t('tRes')},t('yesRes'))};
+// read a Daftra invoice PDF
+let pj=null;
+const loadPJ=()=>pj||(pj=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(window.pdfjsLib)};sc.onerror=()=>{pj=null;no()};document.head.appendChild(sc)}));
+$('i-pdf').onclick=()=>$('f-pdf').click();
+$('f-pdf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const msg=$('i-pdfmsg');msg.textContent=t('pdfRead');
+ try{const lib=await loadPJ(),doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;let tx='';
+  for(let p=1;p<=doc.numPages;p++){const c=await (await doc.getPage(p)).getTextContent();tx+=' '+c.items.map(x=>x.str).join(' ')}
+  const r=parsePDF(tx);let note=t('pdfOk');
+  if(r.no)$('i-no').value=r.no;
+  if(r.date)$('i-issue').value=r.date;
+  if(r.cons.length>1&&r.amt)r.cons.sort((x,y)=>Math.abs(rev(C[x])*1.15-r.amt)-Math.abs(rev(C[y])*1.15-r.amt));
+  if(r.cons.length){$('i-con').value=r.cons[0];if(r.cons.length>1)note+=t('pdfMulti')}else note+=t('pdfNoCon');
+  autoDue();
+  if(r.amt)$('i-amt').value=r.amt.toFixed(2);else note+=t('pdfNoAmt');
+  if(r.period&&!$('i-period').value)$('i-period').value=r.period;
+  msg.textContent=note}catch(err){msg.textContent=t('pdfFail')}};
+function parsePDF(tx){tx=tx.replace(/[\u200e\u200f\u202a-\u202e]/g,' ');const r={no:'',date:'',amt:0,cons:[],period:''};
+ const n=tx.match(/\bINV\d{3,}\b/)||tx.match(/\b0{2,}\d{2,5}\b/);if(n)r.no=n[0];
+ const ds=[...tx.matchAll(/\b(\d{2})\/(\d{2})\/(20\d{2})\b/g)].map(m=>m[3]+'-'+m[2]+'-'+m[1]);if(ds.length)r.date=ds[0];
+ const pr=tx.match(/(\d{2}\/\d{2}\/20\d{2})\s*(?:-|–|إلى|to|To)\s*(\d{2}\/\d{2}\/20\d{2})/);if(pr)r.period=pr[1]+' – '+pr[2];
+ const due=[...tx.matchAll(/Due\D{0,30}?(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)/g)].map(m=>+m[1].replace(/,/g,'')).filter(v=>v>0);if(due.length)r.amt=due[due.length-1];
+ const vats=[...new Set([...tx.matchAll(/\b3\d{13}3\b/g)].map(m=>m[0]))];
+ r.cons=sortedC().filter(([id,c])=>c.vat&&vats.includes(String(c.vat).trim())).filter(([id,c])=>!r.date||(c.start<=r.date&&c.end>=addD(r.date,-62))).map(([id])=>id);
+ return r}
+fillS();applyLang();
+let last=today();setInterval(()=>{if(last!==today()){last=today();render()}},60000);
+}
+</script>
+</body>
+</html>
